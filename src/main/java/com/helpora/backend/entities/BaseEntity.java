@@ -11,18 +11,20 @@ import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 import lombok.Setter;
 
-/** Common persistence timestamps inherited by entities that track creation and updates. */
+/**
+ * Common persistence timestamps inherited by entities that track creation and
+ * updates.
+ */
 @MappedSuperclass
 @Getter
 @Setter
 public abstract class BaseEntity {
 
-    @CreationTimestamp
-    @Column(name = "created_at", updatable = false)
-    private LocalDateTime createdAt;
+	@CreationTimestamp
+	@Column(name = "created_at", updatable = false)
+	private LocalDateTime createdAt;
 
-    @UpdateTimestamp
-    @Column(name = "updated_at")
-    private LocalDateTime updatedAt;
+	@UpdateTimestamp
+	@Column(name = "updated_at")
+	private LocalDateTime updatedAt;
 }
-
